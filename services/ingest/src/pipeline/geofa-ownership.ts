@@ -48,6 +48,8 @@ export function setAsideOwnershipConflicts(
         conflicts.set(id, { id, evseId, owner });
         holders.push(id);
       }
+      // Every claimant is now set aside; another holder of this EVSE adds none.
+      claimants.delete(evseId);
     }
   }
   return {
